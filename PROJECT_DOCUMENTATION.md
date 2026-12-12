@@ -128,13 +128,23 @@ The database schema is implemented in SQLAlchemy 2.0 with default local SQLite r
 
 ## 5. Verification & Test Report
 
-- **Backend Pytest Suite**: 16 tests executed; 16 passed in 20.47s (0 warnings, 0 errors).
-- **Frontend Production Build**: Vite compiled 1,618 modules into `dist/` in 9.55s (0 errors).
+- **Backend Pytest Suite**: 22 tests executed; all 22 passed.
+- **Frontend Production Build**: Vite production build succeeded (1,619 modules).
 - **Scenario Script Verification**: Executed `scratch/run_scenarios.py` against live backend; all 12 validation steps in Scenario 1 and all 8 validation steps in Scenario 2 passed with 100% assertions satisfied.
 
 ---
 
 ## 6. How to Run the Platform
+
+### Backend Configuration
+
+Copy `backend/.env.example` to `backend/.env` and set `SECRET_KEY` to a unique value before using the application beyond local development. Generate one with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+If no key is configured, the backend logs a warning and uses a temporary key that invalidates tokens after a restart. The default database configuration uses SQLite.
 
 ### Unified Single-Server Run (Recommended)
 Merges Frontend SPA, Backend REST APIs, SQLite Database, and Real-Time WebSockets into ONE unified web server:

@@ -176,6 +176,16 @@ Where:
 
 ## 8. Exact Commands to Run the Project
 
+### Backend Configuration
+
+Copy `backend/.env.example` to `backend/.env` and set `SECRET_KEY` to a unique value before using the application beyond local development. Generate one with:
+
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
+
+Without a configured key, the backend generates a temporary key and logs a warning; tokens will be invalidated when the server restarts. The default database configuration uses SQLite.
+
 ### 1. Unified Full-Stack Run (Recommended)
 Runs the entire merged application (Frontend SPA, Backend REST APIs, SQLite Database, and Real-Time WebSockets) in ONE single server:
 
@@ -223,8 +233,8 @@ npm run build
 
 ## 9. Verification & Test Results
 
-- **Backend Pytest Suite**: 16 / 16 tests passed in 20.47s (0 warnings, 0 errors).
-- **Frontend Production Build**: Vite compiled 1,618 modules in 9.55s with 0 errors (`dist/index.html` 0.94 kB, `dist/assets/index-CYfVOJrp.css` 5.32 kB, `dist/assets/index-JqptuoSF.js` 382.50 kB).
+- **Backend Pytest Suite**: 22 / 22 tests passed.
+- **Frontend Production Build**: Vite production build succeeded (1,619 modules).
 - **End-to-End Scenarios**: Executed and verified via `scratch/run_scenarios.py`:
   - **Scenario 1**: User booking submitted $\rightarrow$ Hospital accepted and allocated bed `ICU-104` $\rightarrow$ Bed became `RESERVED` $\rightarrow$ Booking became `CONFIRMED` $\rightarrow$ User received notification.
   - **Scenario 2**: User booking submitted $\rightarrow$ Hospital rejected with reason $\rightarrow$ User notified $\rightarrow$ Rule-based recommendations generated $\rightarrow$ User manually selected alternative hospital $\rightarrow$ Second hospital received booking request.
